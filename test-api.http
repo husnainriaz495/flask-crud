@@ -1,0 +1,66 @@
+### Register
+POST http://98.84.149.201:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "sqltest1",
+  "password": "secret123"
+}
+
+### Login (copy the token from the response into all requests below!)
+POST http://98.84.149.201:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "sqltest1",
+  "password": "secret123"
+}
+
+### Create an item
+POST http://98.84.149.201:5000/api/items
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+{
+  "name": "Husnain",
+  "age": 20
+}
+
+### Get all items
+GET http://98.84.149.201:5000/api/items
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+### Update an item
+PUT http://98.84.149.201:5000/api/items/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+{
+  "name": "Husnain",
+  "age": 21
+}
+
+### Patch an item (only update age, name stays the same)
+PATCH http://98.84.149.201:5000/api/items/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+{
+  "age": 25
+}
+
+### Delete an item
+DELETE http://98.84.149.201:5000/api/items/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+### Trigger archive right now (demo the 30-day logic instantly)
+POST http://98.84.149.201:5000/api/admin/archive
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+### Logout
+POST http://98.84.149.201:5000/api/auth/logout
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU
+
+### Try the token again after logout — should now fail
+GET http://98.84.149.201:5000/api/items
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJqdGkiOiI4Mjk0NmFhNC03ZGNlLTRkNGUtOGZiOS03NTkyMTUxYmJjMGMiLCJpYXQiOjE3ODQ0ODMwMzQsImV4cCI6MTc4NDU2OTQzNH0.jBHyjYy1nE9gz4ASJXbldoDWtCk2BORa4ovZxzFAIRU

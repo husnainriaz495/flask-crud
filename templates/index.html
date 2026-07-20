@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>REST API Demo</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:30px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:10px;
+}
+
+.buttons{
+    margin-top:10px;
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 18px;
+    margin:5px;
+    cursor:pointer;
+}
+
+#response{
+    margin-top:20px;
+    background:#1e1e1e;
+    color:#00ff88;
+    padding:15px;
+    border-radius:5px;
+    min-height:300px;
+    overflow:auto;
+    white-space:pre-wrap;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>REST API Demo</h1>
+
+<h2>Authentication</h2>
+
+<label>Username</label>
+<input id="username" placeholder="Enter username">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password">
+
+<div class="buttons">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+<hr>
+
+<h2>Items</h2>
+
+<label>Item ID</label>
+<input id="itemId" placeholder="Enter item id">
+
+<label>Name</label>
+<input id="name" placeholder="Enter name">
+
+<label>Age</label>
+<input id="age" type="number" placeholder="Enter age">
+
+<div class="buttons">
+<button onclick="createItem()">Create</button>
+<button onclick="getItems()">Get All</button>
+<button onclick="getItem()">Get Single</button>
+<button onclick="updateItem()">Update</button>
+<button onclick="patchItem()">Patch</button>
+<button onclick="deleteItem()">Delete</button>
+<button onclick="archiveItems()">Archive</button>
+</div>
+
+<h2>Response</h2>
+
+<pre id="response">Responses will appear here...</pre>
+
+</div>
+
+<script>
+
+let token = "";
+
+function show(status,data){
+
+document.getElementById("response").textContent =
+"Status : " + status + "\n\n" +
+JSON.stringify(data,null,4);
+
+}
+
+async function register(){
+
+const response = await fetch("/api/auth/register",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+username:document.getElementById("username").value,
+
+password:document.getElementById("password").value
+
+})
+
+});
+
+const data = await response.json();
+
+show(response.status,data);
+
+}
+
+async function login(){
+
+const response = await fetch("/api/auth/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+username:document.getElementById("username").value,
+
+password:document.getElementById("password").value
+
+})
+
+});
+
+const data = await response.json();
+
+if(response.ok){
+
+token = data.token;
+
+}
+
+show(response.status,data);
+
+}
+
+async function logout(){
+
+const response = await fetch("/api/auth/logout",{
+
+method:"POST",
+
+headers:{
+
+Authorization:"Bearer "+token
+
+}
+
+});
+
+const data = await response.json();
+
+token="";
+
+show(response.status,data);
+
+}
+async function createItem(){
+
+const response = await fetch("/api/items",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json",
+
+Authorization:"Bearer "+token
+
+},
+
+body:JSON.stringify({
+
+name:document.getElementById("name").value,
+
+age:Number(document.getElementById("age").value)
+
+})
+
+});
+
+const data = await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function getItems(){
+
+const response = await fetch("/api/items",{
+
+headers:{
+
+Authorization:"Bearer "+token
+
+}
+
+});
+
+const data = await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function getItem(){
+
+const id=document.getElementById("itemId").value;
+
+const response=await fetch("/api/items/"+id,{
+
+headers:{
+
+Authorization:"Bearer "+token
+
+}
+
+});
+
+const data=await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function updateItem(){
+
+const id=document.getElementById("itemId").value;
+
+const response=await fetch("/api/items/"+id,{
+
+method:"PUT",
+
+headers:{
+
+"Content-Type":"application/json",
+
+Authorization:"Bearer "+token
+
+},
+
+body:JSON.stringify({
+
+name:document.getElementById("name").value,
+
+age:Number(document.getElementById("age").value)
+
+})
+
+});
+
+const data=await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function patchItem(){
+
+const id=document.getElementById("itemId").value;
+
+const body={};
+
+if(document.getElementById("name").value.trim()!=="")
+body.name=document.getElementById("name").value;
+
+if(document.getElementById("age").value!=="")
+body.age=Number(document.getElementById("age").value);
+
+const response=await fetch("/api/items/"+id,{
+
+method:"PATCH",
+
+headers:{
+
+"Content-Type":"application/json",
+
+Authorization:"Bearer "+token
+
+},
+
+body:JSON.stringify(body)
+
+});
+
+const data=await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function deleteItem(){
+
+const id=document.getElementById("itemId").value;
+
+const response=await fetch("/api/items/"+id,{
+
+method:"DELETE",
+
+headers:{
+
+Authorization:"Bearer "+token
+
+}
+
+});
+
+const data=await response.json();
+
+show(response.status,data);
+
+}
+
+
+
+async function archiveItems(){
+
+const response=await fetch("/api/admin/archive",{
+
+method:"POST",
+
+headers:{
+
+Authorization:"Bearer "+token
+
+}
+
+});
+
+const data=await response.json();
+
+show(response.status,data);
+
+}
+
+</script>
+
+</body>
+
+</html>
